@@ -1,4 +1,3 @@
-
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
@@ -54,13 +53,39 @@ export default function RootLayout({
       className={`dark ${cormorant.variable} ${jakarta.variable} ${geistMono.variable}`}
     >
       <body>
-        {/* Meta Pixel - fallback when JavaScript is disabled */}
+
+        {/* Google Tag Manager - Noscript */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-PFRS954G"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+
+        {/* Google Tag Manager */}
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`
+            (function(w,d,s,l,i){
+              w[l]=w[l]||[];
+              w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+              var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+              j.async=true;
+              j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+              f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-PFRS954G');
+          `}
+        </Script>
+
+        {/* Meta Pixel - No JavaScript fallback */}
         <noscript>
           <img
             height="1"
             width="1"
             style={{ display: 'none' }}
-            src="https://www.facebook.com/tr?id=1985598812135303&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=1857260205587560&ev=PageView&noscript=1"
             alt=""
           />
         </noscript>
@@ -82,7 +107,7 @@ export default function RootLayout({
             t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '1985598812135303');
+            fbq('init', '1857260205587560');
             fbq('track', 'PageView');
           `}
         </Script>
@@ -94,8 +119,9 @@ export default function RootLayout({
           </StoreProvider>
         </CountryProvider>
 
-        {/* Vercel Analytics - Production Only */}
+        {/* Vercel Analytics */}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+
       </body>
     </html>
   )
