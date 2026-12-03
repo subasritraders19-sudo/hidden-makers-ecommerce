@@ -57,7 +57,7 @@ export default function RootLayout({
         {/* Google Tag Manager - Noscript */}
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-PFRS954G"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-TW479XBG"
             height="0"
             width="0"
             style={{ display: 'none', visibility: 'hidden' }}
@@ -75,7 +75,7 @@ export default function RootLayout({
               j.async=true;
               j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
               f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-PFRS954G');
+            })(window,document,'script','dataLayer','GTM-TW479XBG');
           `}
         </Script>
 
